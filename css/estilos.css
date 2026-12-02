@@ -1,0 +1,347 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f1fa;
+    color: #222;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    background: linear-gradient(90deg, #4b1d8f, #8a2be2);
+    color: white;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.encabezado p {
+    margin: 4px 0 0;
+    opacity: 0.9;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.panel,
+.tarjeta,
+dialog {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.panel {
+    padding: 24px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #4b1d8f;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #8a2be2;
+    border-color: transparent;
+}
+
+button {
+    margin-top: 16px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #6a1fd0;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4b1d8f;
+}
+
+button.secundario {
+    background: #e6dcf7;
+    color: #4b1d8f;
+}
+
+button.secundario:hover {
+    background: #d4c3f2;
+}
+
+button.peligro {
+    background: #d93636;
+}
+
+button.peligro:hover {
+    background: #b02424;
+}
+
+.encabezado button {
+    margin-top: 0;
+}
+
+.error {
+    display: block;
+    min-height: 18px;
+    margin-top: 4px;
+    color: #c62828;
+    font-size: 13px;
+}
+
+.exito {
+    color: #2e7d32;
+}
+
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.filtro label {
+    width: 100%;
+    margin-top: 0;
+}
+
+.filtro input {
+    width: 240px;
+}
+
+.filtro button {
+    margin-top: 0;
+}
+
+.barra > button {
+    margin-top: 0;
+}
+
+.mensaje {
+    min-height: 24px;
+    font-weight: 600;
+}
+
+.mensaje.error {
+    font-size: 15px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    border-top: 5px solid #8a2be2;
+}
+
+.tarjeta h3 {
+    margin: 0 0 6px;
+}
+
+.tarjeta p {
+    margin: 4px 0;
+}
+
+.album-artista {
+    color: #555;
+    font-weight: 600;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #efe6fb;
+    color: #4b1d8f;
+    font-size: 13px;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.acciones button {
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+dialog {
+    width: min(420px, 90vw);
+    padding: 24px;
+    border: none;
+}
+
+dialog::backdrop {
+    background: rgba(30, 10, 60, 0.5);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.portada {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #6a1fd0, #e05ab0);
+}
+
+.portada img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sin-portada {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 64px;
+}
+
+.portada-grande {
+    width: 200px;
+    margin: 0 auto 16px;
+}
+
+.canciones {
+    max-height: 260px;
+    margin: 0;
+    padding-left: 28px;
+    overflow-y: auto;
+}
+
+.canciones li {
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.canciones li::marker {
+    color: #8a2be2;
+    font-weight: 600;
+}
+
+.canciones li:has(.acciones-cancion) > span:first-child {
+    display: inline-block;
+    max-width: 55%;
+}
+
+.acciones-cancion {
+    float: right;
+    display: flex;
+    gap: 6px;
+}
+
+.acciones-cancion button {
+    margin-top: 0;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.encabezado-canciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0 8px;
+}
+
+.encabezado-canciones h3 {
+    margin: 0;
+}
+
+.encabezado-canciones button {
+    margin-top: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+#dialogo-detalle {
+    width: min(520px, 92vw);
+}
+
+.featuring {
+    color: #8a2be2;
+    font-size: 13px;
+}
+
+dialog {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+input[type="file"] {
+    padding: 8px;
+    background: #faf8fd;
+}
+
+.detalle {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 8px;
+}
+
+.detalle dt {
+    font-weight: 600;
+    color: #4b1d8f;
+}
+
+.detalle dd {
+    margin: 0;
+}

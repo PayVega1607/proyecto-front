@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Música | Ingresar</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/pages/index.js"></script>
+</head>
+<body>
+    <header class="encabezado">
+        <div>
+            <h1>Catálogo de Música</h1>
+            <p>Álbumes y artistas en un solo lugar</p>
+        </div>
+    </header>
+
+    <main class="contenedor dos-columnas">
+        <section class="panel">
+            <h2>Iniciar sesión</h2>
+            <form id="form-login" novalidate>
+                <label for="login-email">Correo</label>
+                <input id="login-email" name="email" type="email" autocomplete="email">
+                <small class="error" data-error="email"></small>
+
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password">
+                <small class="error" data-error="password"></small>
+
+                <p class="error" data-error="general"></p>
+                <button type="submit">Entrar</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Crear cuenta</h2>
+            <form id="form-registro" novalidate>
+                <label for="registro-email">Correo</label>
+                <input id="registro-email" name="email" type="email" autocomplete="email">
+                <small class="error" data-error="email"></small>
+
+                <label for="registro-password">Contraseña</label>
+                <input id="registro-password" name="password" type="password" autocomplete="new-password">
+                <small class="error" data-error="password"></small>
+
+                <p class="error" data-error="general"></p>
+                <p class="exito" id="registro-exito"></p>
+                <button type="submit">Registrarme</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Música</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/pages/app.js"></script>
+</head>
+<body>
+    <header class="encabezado">
+        <div>
+            <h1>Catálogo de Música</h1>
+            <p id="rol-usuario">Cargando sesión...</p>
+        </div>
+        <button id="btn-salir" class="secundario">Cerrar sesión</button>
+    </header>
+
+    <main class="contenedor">
+        <section class="barra">
+            <form id="form-filtro" class="filtro">
+                <label for="filtro-artista">Buscar por artista</label>
+                <input id="filtro-artista" type="search" placeholder="Ej: KAROL G">
+                <button type="submit">Buscar</button>
+                <button type="button" id="btn-ver-todos" class="secundario">Ver todos</button>
+            </form>
+            <button id="btn-agregar" hidden>+ Agregar álbum</button>
+        </section>
+
+        <p id="mensaje" class="mensaje"></p>
+        <section id="lista-albumes" class="tarjetas"></section>
+    </main>
+
+    <template id="plantilla-album">
+        <article class="tarjeta">
+            <div class="portada">
+                <img class="album-portada" alt="">
+                <span class="sin-portada">♪</span>
+            </div>
+            <h3 class="album-titulo"></h3>
+            <p class="album-artista"></p>
+            <p><span class="etiqueta album-genero"></span> <span class="album-anio"></span></p>
+            <div class="acciones">
+                <button class="btn-detalle secundario">Ver detalle</button>
+                <button class="btn-editar solo-admin">Editar álbum</button>
+                <button class="btn-genero solo-admin">Cambiar género</button>
+                <button class="btn-eliminar solo-admin peligro">Eliminar</button>
+            </div>
+        </article>
+    </template>
+
+    <dialog id="dialogo-album">
+        <form id="form-album" novalidate>
+            <h2 id="titulo-form-album">Agregar álbum</h2>
+
+            <label for="album-titulo">Título</label>
+            <input id="album-titulo" name="titulo" type="text">
+            <small class="error" data-error="titulo"></small>
+
+            <label for="album-artista">Artista</label>
+            <input id="album-artista" name="artista" type="text">
+            <small class="error" data-error="artista"></small>
+
+            <label for="album-genero">Género</label>
+            <input id="album-genero" name="genero" type="text">
+            <small class="error" data-error="genero"></small>
+
+            <label for="album-anio">Año</label>
+            <input id="album-anio" name="anio" type="number">
+            <small class="error" data-error="anio"></small>
+
+            <label for="album-portada">Portada (JPG, PNG o WEBP, máximo 2 MB)</label>
+            <input id="album-portada" name="portada" type="file" accept="image/jpeg, image/png, image/webp">
+            <small class="error" data-error="portada"></small>
+
+            <p class="error" data-error="general"></p>
+            <div class="acciones">
+                <button type="submit">Guardar</button>
+                <button type="button" class="secundario" data-cerrar>Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-genero">
+        <form id="form-genero" novalidate>
+            <h2>Cambiar género</h2>
+            <p id="genero-album-nombre"></p>
+
+            <label for="nuevo-genero">Nuevo género</label>
+            <input id="nuevo-genero" name="genero" type="text">
+            <small class="error" data-error="genero"></small>
+
+            <p class="error" data-error="general"></p>
+            <div class="acciones">
+                <button type="submit">Guardar género</button>
+                <button type="button" class="secundario" data-cerrar>Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-cancion">
+        <form id="form-cancion" novalidate>
+            <h2 id="titulo-form-cancion">Agregar canción</h2>
+            <p id="cancion-album-nombre"></p>
+
+            <label for="cancion-numero">Número</label>
+            <input id="cancion-numero" name="numero" type="number">
+            <small class="error" data-error="numero"></small>
+
+            <label for="cancion-titulo">Nombre de la canción</label>
+            <input id="cancion-titulo" name="titulo" type="text">
+            <small class="error" data-error="titulo"></small>
+
+            <label for="cancion-featuring">Featuring (opcional)</label>
+            <input id="cancion-featuring" name="featuring" type="text" placeholder="Ej: Chencho Corleone">
+            <small class="error" data-error="featuring"></small>
+
+            <p class="error" data-error="general"></p>
+            <div class="acciones">
+                <button type="submit">Guardar canción</button>
+                <button type="button" class="secundario" data-cerrar>Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-detalle">
+        <h2>Detalle del álbum</h2>
+        <div class="portada portada-grande">
+            <img id="detalle-portada" alt="">
+            <span class="sin-portada">♪</span>
+        </div>
+        <dl class="detalle">
+            <dt>ID</dt><dd id="detalle-id"></dd>
+            <dt>Título</dt><dd id="detalle-titulo"></dd>
+            <dt>Artista</dt><dd id="detalle-artista"></dd>
+            <dt>Género</dt><dd id="detalle-genero"></dd>
+            <dt>Año</dt><dd id="detalle-anio"></dd>
+        </dl>
+        <div class="encabezado-canciones">
+            <h3>Canciones</h3>
+            <button type="button" id="btn-agregar-cancion" hidden>+ Agregar canción</button>
+        </div>
+        <ol id="detalle-canciones" class="canciones"></ol>
+        <div class="acciones">
+            <button type="button" class="secundario" data-cerrar>Cerrar</button>
+        </div>
+    </dialog>
+</body>
+</html>
